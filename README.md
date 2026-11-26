@@ -20,47 +20,28 @@
 * 🔒 **Security & Freedom:** Data shielded by AES-256 encryption via iOS Keychain/Android Keystore. Full ownership with JSON export.
 
 ---
-⚠️ **WARNING:** The app is in v1.0.0 (some features are in beta). If you find any bugs, please write an email to: francyx613@gmail.com
+The current implementation is an Expo starter screen. The features above describe the planned app.
 
-1. How to start 
-REQUIREMENTS
-------------
+## Development
 
-  - Node.js 18 or higher
-  - npm 9+
-  - Expo Go app on your phone (https://expo.dev/go)
-    OR Xcode iOS Simulator / Android Emulator
+Use Node.js 22.13+, 24.3+, or 26+ (with npm).
 
+```sh
+npm ci
+npm start
+```
 
-INSTALLATION AND SETUP
-----------------------
+Press `w` to open the web app, `a` for an Android emulator, or `i` for an iOS simulator on macOS. For a compatible Expo Go client, scan the QR code. Run `npm run web` to start directly in web mode.
 
-  git clone https://github.com/fraa33/eclipsium.git
-  cd eclipsium
-  npm install
-  npx expo start
+```sh
+npm run typecheck
+```
 
-After running "npx expo start":
+The startup entry is `src/index.ts`; the first screen lives in `src/App.tsx`.
 
-  Open on iPhone (Expo Go)    -> Scan the QR code with the Camera app
-  Open on Android (Expo Go)   -> Scan the QR code with the Expo Go app
-  Open in iOS Simulator       -> Press i
-  Open in Android Emulator    -> Press a
-  Open in Browser             -> Press w
+## Planned project structure
 
-
-USEFUL COMMANDS
----------------
-
-  Type-check TypeScript
-    npx tsc --noEmit
-
-  Run streak logic self-check
-    node --experimental-strip-types src/store/streak.test.ts
-
-
-PROJECT STRUCTURE
------------------
+```text
   src/
   +-- app/
   |   +-- (tabs)/        Main screens: Dashboard, Progress, Workout, Profile
@@ -75,5 +56,4 @@ PROJECT STRUCTURE
   +-- constants/         Design system (theme.ts), animations, exercise database
   +-- hooks/             Shared hooks: useTheme, useHaptics, useAnimatedEntry
   +-- utils/             Utilities: encrypted-storage.ts
-
-
+```
