@@ -35,7 +35,8 @@ REQUIREMENTS
 INSTALLATION AND SETUP
 ----------------------
 
-  git clone https://github.com/fraa33/eclipsium.git
+  # The application source currently lives on master, not main.
+  git clone --branch master https://github.com/fraa33/eclipsium.git
   cd eclipsium
   npm install
   npx expo start
@@ -55,7 +56,7 @@ USEFUL COMMANDS
   Type-check TypeScript
     npx tsc --noEmit
 
-  Run streak logic self-check
+  Run streak logic self-check (use Node.js 22.6+; Node 22 LTS recommended)
     node --experimental-strip-types src/store/streak.test.ts
 
 
