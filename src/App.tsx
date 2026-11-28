@@ -18,6 +18,7 @@ export default function App() {
   const [form, setForm] = useState(emptyForm);
   const [draft, setDraft] = useState<Exercise[]>([]);
   const [history, setHistory] = useState<Workout[]>([]);
+  const [exerciseSearch, setExerciseSearch] = useState('');
   const [loading, setLoading] = useState(true);
   const [loadFailed, setLoadFailed] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -79,6 +80,13 @@ export default function App() {
     return exercise.name + ' · ' + exercise.sets + ' × ' + exercise.reps + ' · ' + exercise.weight + ' kg';
   }
 
+  const query = exerciseSearch.trim().toLowerCase();
+  const visibleWorkouts = history
+    .map((workout, index) => ({ workout, index }))
+    .filter(({ workout }) => workout.exercises.some(exercise =>
+      exercise.name.toLowerCase().includes(query)
+    ));
+
   return (
     <SafeAreaView style={styles.screen}>
       <StatusBar barStyle="light-content" />
@@ -121,7 +129,21 @@ export default function App() {
         {!loading && !loadFailed && history.length === 0 && (
           <Text style={styles.text}>No workouts saved yet.</Text>
         )}
-        {history.map((workout, index) => (
+        {history.length > 0 && (
+          <View style={styles.field}>
+            <Text style={styles.text}>Find workouts by exercise</Text>
+            <TextInput
+              accessibilityLabel="Find workouts by exercise"
+              value={exerciseSearch}
+              onChangeText={setExerciseSearch}
+              style={styles.input}
+            />
+          </View>
+        )}
+        {history.length > 0 && visibleWorkouts.length === 0 && (
+          <Text accessibilityLiveRegion="polite" style={styles.text}>No workouts match this exercise.</Text>
+        )}
+        {visibleWorkouts.map(({ workout, index }) => (
           <View key={workout.date + '-' + index} style={styles.card}>
             <Text style={styles.text}>{new Date(workout.date).toLocaleString()}</Text>
             {workout.exercises.map((exercise, position) => (
