@@ -22,43 +22,37 @@
 ---
 ⚠️ **WARNING:** The app is in v1.0.0 (some features are in beta). If you find any bugs, please write an email to: francyx613@gmail.com
 
-1. How to start 
-REQUIREMENTS
-------------
+## Getting started
 
-  - Node.js 18 or higher
-  - npm 9+
-  - Expo Go app on your phone (https://expo.dev/go)
-    OR Xcode iOS Simulator / Android Emulator
+### Requirements
 
+- Node.js 18 or higher and npm 9+
+- Expo Go on a physical phone, or an iOS Simulator / Android Emulator
 
-INSTALLATION AND SETUP
-----------------------
+### Installation
 
-  # The application source currently lives on master, not main.
-  git clone --branch master https://github.com/fraa33/eclipsium.git
-  cd eclipsium
-  npm install
-  npx expo start
+The application source currently lives on `master`, not `main`.
 
-After running "npx expo start":
+```sh
+git clone --branch master https://github.com/fraa33/eclipsium.git
+cd eclipsium
+npm install
+npx expo start
+```
 
-  Open on iPhone (Expo Go)    -> Scan the QR code with the Camera app
-  Open on Android (Expo Go)   -> Scan the QR code with the Expo Go app
-  Open in iOS Simulator       -> Press i
-  Open in Android Emulator    -> Press a
-  Open in Browser             -> Press w
+After Expo starts, scan the QR code on a physical device, press `i` for the iOS Simulator (macOS with Xcode), `a` for Android Emulator, or `w` for the browser.
 
+### Useful commands
 
-USEFUL COMMANDS
----------------
+```sh
+npx tsc --noEmit
+```
 
-  Type-check TypeScript
-    npx tsc --noEmit
+Run the streak logic self-check with Node.js 22.6+ (Node 22 LTS recommended):
 
-  Run streak logic self-check (use Node.js 22.6+; Node 22 LTS recommended)
-    node --experimental-strip-types src/store/streak.test.ts
-
+```sh
+node --experimental-strip-types src/store/streak.test.ts
+```
 
 PROJECT STRUCTURE
 -----------------
