@@ -16,8 +16,9 @@ export function BottomSheet({ visible, onClose, title, children }: Props) {
   return (
     <Modal visible={visible} transparent animationType="none" onRequestClose={onClose} statusBarTranslucent>
       <Animated.View entering={FadeIn.duration(180)} style={styles.backdrop}>
-        <Pressable style={StyleSheet.absoluteFill} onPress={onClose} />
+        <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessible={false} />
         <Animated.View
+          accessibilityViewIsModal
           entering={SlideInDown.springify().damping(18).stiffness(160)}
           style={[styles.sheet, { backgroundColor: c.surface, borderColor: c.border }]}
         >
@@ -26,7 +27,7 @@ export function BottomSheet({ visible, onClose, title, children }: Props) {
             <Text style={{ color: c.textPrimary, fontFamily: fontFamily.bold, fontSize: 18 }}>
               {title}
             </Text>
-            <Pressable onPress={onClose} hitSlop={12}>
+            <Pressable onPress={onClose} hitSlop={12} accessibilityRole="button" accessibilityLabel="Chiudi finestra">
               <X size={22} color={c.textMuted} />
             </Pressable>
           </View>
