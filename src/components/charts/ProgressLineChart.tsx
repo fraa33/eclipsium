@@ -49,6 +49,7 @@ export function ProgressLineChart({
 
   const { points, linePath, areaPath, length } = useMemo(() => {
     const n = data.length;
+    if (n === 0) return { points: [], linePath: '', areaPath: '', length: 1 };
     const min = Math.min(...data);
     const max = Math.max(...data);
     const range = max - min || 1;
