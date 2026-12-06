@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { encryptedAsyncStorage } from '@/utils/encrypted-storage';
+import { localDateKey, shiftLocalDate } from '@/store/streak';
 
 export interface StatEntry {
   date: string;
@@ -57,7 +58,7 @@ export const useStatsStore = create<StatsState>()(
       addEntry: (e) => {
         const last = get().entries[get().entries.length - 1];
         const entry: StatEntry = {
-          date: e.date ?? new Date().toISOString().slice(0, 10),
+          date: e.date ?? localDateKey(new Date()),
           weight: e.weight ?? last?.weight ?? 0,
           bodyFat: e.bodyFat ?? last?.bodyFat ?? 0,
           muscle: e.muscle ?? last?.muscle ?? 0,
@@ -84,15 +85,19 @@ export const useStatsStore = create<StatsState>()(
 );
 
 export const seriesForPeriod = (entries: StatEntry[], period: Period): StatEntry[] => {
-  const days = PERIOD_DAYS[period];
-  return entries.slice(Math.max(0, entries.length - days));
+  const now = new Date();
+  const today = localDateKey(now);
+  const cutoff = shiftLocalDate(now, 1 - PERIOD_DAYS[period]);
+  return entries.filter((entry) => entry.date >= cutoff && entry.date <= today).sort((a, b) => a.date.localeCompare(b.date));
 };
 
 export const latestEntry = (entries: StatEntry[]) => entries[entries.length - 1];
 
-export const weeklyDelta = (entries: StatEntry[], key: keyof StatEntry): number => {
-  const last = entries[entries.length - 1];
-  const prev = entries[Math.max(0, entries.length - 8)];
+export const weeklyDelta = (entries: StatEntry[], key: Exclude<keyof StatEntry, 'date'>): number => {
+  const recent = seriesForPeriod(entries, '1S');
+  if (recent.length < 2) return 0;
+  const last = recent[recent.length - 1];
+  const prev = recent[0];
   return +((last[key] as number) - (prev[key] as number)).toFixed(1);
 };
 
