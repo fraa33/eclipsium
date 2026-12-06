@@ -194,7 +194,7 @@ export default function Stats() {
         <Plus size={28} color="#FFFFFF" />
       </Pressable>
 
-      <AddMeasurementSheet
+      {sheetOpen ? <AddMeasurementSheet
         visible={sheetOpen}
         onClose={() => setSheetOpen(false)}
         current={{
@@ -208,7 +208,7 @@ export default function Stats() {
           h.success();
           setSheetOpen(false);
         }}
-      />
+      /> : null}
     </>
   );
 }
@@ -266,10 +266,13 @@ function AddMeasurementSheet({
     Object.fromEntries(Object.entries(current.measurements).map(([k, v]) => [k, init(v)])) as Record<MeasureKey, string>
   );
 
-  const num = (s: string, fallback: number) => {
-    const n = parseFloat(s.replace(',', '.'));
-    return Number.isFinite(n) ? n : fallback;
+  const num = (s: string, fallback: number) => s.trim() === '' ? fallback : Number(s.replace(',', '.'));
+  const valid = (s: string, max = Infinity) => {
+    if (!s.trim()) return true;
+    const n = Number(s.replace(',', '.'));
+    return /^\d+(?:[.,]\d+)?$/.test(s.trim()) && Number.isFinite(n) && n >= 0 && n <= max;
   };
+  const canSave = valid(weight) && valid(bodyFat, 100) && valid(muscle) && Object.values(m).every((v) => valid(v));
 
   return (
     <BottomSheet visible={visible} onClose={onClose} title="Nuova misurazione">
@@ -291,9 +294,11 @@ function AddMeasurementSheet({
           ))}
         </View>
         <View style={{ marginTop: spacing.lg }}>
+          {!canSave ? <Text style={{ color: c.danger, marginBottom: spacing.sm }}>Inserisci valori numerici non negativi; il grasso corporeo deve essere tra 0 e 100%.</Text> : null}
           <Button
             label="Salva misurazione"
             fullWidth
+            disabled={!canSave}
             onPress={() =>
               onSave({
                 weight: num(weight, current.weight),
