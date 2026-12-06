@@ -16,6 +16,20 @@ TZ=America/Los_Angeles npm run test:streak
 TZ=UTC npm run test:streak
 ```
 
+In PowerShell, set the timezone for the current process and remove it when finished:
+
+```powershell
+$env:TZ = 'Europe/Rome'
+npm run test:streak
+$env:TZ = 'America/Los_Angeles'
+npm run test:streak
+$env:TZ = 'UTC'
+npm run test:streak
+Remove-Item Env:TZ
+```
+
+For documentation-only changes on `main`, follow the [documentation checks](../CONTRIBUTING.md#checking-documentation) instead. They do not execute the Expo application.
+
 ## Manual checks (use a disposable profile)
 
 | Area | Procedure | Expected behavior |
