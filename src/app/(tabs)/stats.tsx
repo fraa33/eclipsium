@@ -35,7 +35,7 @@ export default function Stats() {
   const measurements = useStatsStore((s) => s.measurements);
   const measurementHistory = useStatsStore((s) => s.measurementHistory);
   const addEntry = useStatsStore((s) => s.addEntry);
-  const height = useUserStore((s) => s.height) ?? 178;
+  const height = useUserStore((s) => s.height);
 
   const [period, setPeriod] = useState<Period>('1M');
   const [expanded, setExpanded] = useState(false);
@@ -44,8 +44,9 @@ export default function Stats() {
   const hasData = entries.length > 0;
   const latest = latestEntry(entries);
   const series = seriesForPeriod(entries, period);
-  const bmi = latest ? bmiOf(latest.weight, height) : 0;
-  const cat = bmiCategory(bmi);
+  const bmi = latest && height && Number.isFinite(height) && height > 0 && Number.isFinite(latest.weight) && latest.weight > 0
+    ? bmiOf(latest.weight, height) : null;
+  const cat = bmi !== null && Number.isFinite(bmi) ? bmiCategory(bmi) : null;
   const chartWidth = width - 72;
 
   return (
@@ -106,10 +107,10 @@ export default function Stats() {
             <Card style={{ flex: 1 }}>
               <Text style={{ color: c.textMuted, fontFamily: fontFamily.medium, fontSize: 12 }}>BMI</Text>
               <Text style={{ color: c.accentLight, fontFamily: fontFamily.bold, fontSize: 26, marginTop: spacing.sm }}>
-                {bmi}
+                {cat ? bmi : '—'}
               </Text>
-              <Text style={{ color: cat.color, fontFamily: fontFamily.medium, fontSize: 12, marginTop: spacing.xs }}>
-                {cat.label}
+              <Text style={{ color: cat?.color ?? c.textMuted, fontFamily: fontFamily.medium, fontSize: 12, marginTop: spacing.xs }}>
+                {cat?.label ?? 'Peso e altezza necessari'}
               </Text>
             </Card>
           </View>
