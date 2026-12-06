@@ -196,7 +196,7 @@ export default function Workout() {
 
       <BottomSheet visible={restOpen} onClose={() => setRestOpen(false)} title="Riposo">
         <View style={{ paddingVertical: spacing.lg }}>
-          <RestTimer initial={90} onClose={() => setRestOpen(false)} />
+          {restOpen ? <RestTimer initial={90} onClose={() => setRestOpen(false)} /> : null}
         </View>
       </BottomSheet>
 
@@ -233,7 +233,7 @@ export default function Workout() {
         />
       </BottomSheet>
 
-      <CreateRoutineSheet
+      {createOpen ? <CreateRoutineSheet
         visible={createOpen}
         onClose={() => setCreateOpen(false)}
         onCreate={(name, group, ids) => {
@@ -241,7 +241,7 @@ export default function Workout() {
           h.success();
           setCreateOpen(false);
         }}
-      />
+      /> : null}
     </>
   );
 }
