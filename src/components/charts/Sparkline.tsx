@@ -10,14 +10,14 @@ interface Props {
 }
 
 export function Sparkline({ data, width = 72, height = 26, color = theme.colors.accentLight }: Props) {
-  if (data.length < 2) return <Svg width={width} height={height} />;
+  if (data.length < 2 || data.some((v) => !Number.isFinite(v))) return <Svg width={width} height={height} />;
   const min = Math.min(...data);
   const max = Math.max(...data);
-  const range = max - min || 1;
+  const range = max - min;
   const d = data
     .map((v, i) => {
       const x = (i / (data.length - 1)) * width;
-      const y = (1 - (v - min) / range) * (height - 4) + 2;
+      const y = range === 0 ? height / 2 : (1 - (v - min) / range) * (height - 4) + 2;
       return `${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`;
     })
     .join(' ');
