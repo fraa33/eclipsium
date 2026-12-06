@@ -14,8 +14,8 @@
 
 💪 **Key Features:**
 * 📊 **Dashboard:** Streaks, progress rings, weekly volume charts and local coach suggestions.
-* 📈 **Progress Tracking:** Log weight, body fat, muscle mass, and 6 key body measurements with 1-year timeline charts.
-* 🏋️ **Workout Builder:** Create custom routines by muscle groups. Active session mode with precise rest timers and haptic feedback.
+* 📈 **Progress Tracking:** Log weight, body fat, muscle mass, and 6 key body measurements with selectable chart periods.
+* 🏋️ **Workout Builder:** Create custom routines by muscle groups. Active session mode with rest timers and haptic feedback.
 * 🤖 **AI Coach:** The current offline coach uses keyword-based, templated replies and local profile/progress data; it does not run a trained language model.
 * 🔒 **Security & Freedom:** Native storage encrypts persisted values with AES and keeps the key in Expo SecureStore (iOS Keychain / Android Keystore). Web persistence is not verified. JSON exports contain readable personal data: share them only with trusted recipients.
 
@@ -42,7 +42,7 @@ npm start
 
 After Expo starts, scan the QR code on a physical device, press `i` for the iOS Simulator (macOS with Xcode), `a` for Android Emulator, or `w` for the browser. The browser build is useful for UI checks, but native encrypted storage should be verified on a device.
 
-### Useful commands
+### Application checks (master)
 
 ```sh
 npm run typecheck
@@ -55,6 +55,8 @@ npm run test:streak
 ```
 
 ## Documentation
+
+On the default branch, run `python scripts/check_docs.py` to validate relative documentation links. See [Contributing](CONTRIBUTING.md#checking-documentation) for the checker tests and requirements.
 
 - [Contributing](CONTRIBUTING.md) — branch selection and contribution workflow.
 - [Testing](docs/TESTING.md) — automated checks and manual regression cases.
