@@ -50,9 +50,13 @@ export const useWorkoutStore = create<WorkoutState>()(
       lastRoutineId: null,
       activeSession: null,
       startSession: (routineId) =>
-        set({
-          lastRoutineId: routineId,
-          activeSession: { routineId, currentIndex: 0, completedSets: 0, startedAt: Date.now() },
+        set((s) => {
+          const routine = s.routines.find((r) => r.id === routineId);
+          if (!routine?.exerciseIds.length || s.activeSession) return {};
+          return {
+            lastRoutineId: routineId,
+            activeSession: { routineId, currentIndex: 0, completedSets: 0, startedAt: Date.now() },
+          };
         }),
       completeSet: () =>
         set((s) =>
