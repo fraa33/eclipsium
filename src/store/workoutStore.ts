@@ -98,6 +98,7 @@ export const useWorkoutStore = create<WorkoutState>()(
         set((s) => ({
           routines: s.routines.filter((r) => r.id !== id),
           lastRoutineId: s.lastRoutineId === id ? null : s.lastRoutineId,
+          activeSession: s.activeSession?.routineId === id ? null : s.activeSession,
         })),
       duplicateRoutine: (id) =>
         set((s) => {
