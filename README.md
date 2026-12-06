@@ -10,10 +10,10 @@
 
 ---
 
-🌑 **Eclipsium** is a privacy-focused, offline-first personal fitness tracker built for iOS, Android, and web. No accounts, no cloud sync, and zero internet required — your data stays entirely on your device.
+🌑 **Eclipsium** is a privacy-focused, offline-first personal fitness tracker built for iOS, Android, and web. No accounts or cloud sync are required for local tracking. Installation and development may require an internet connection.
 
 💪 **Key Features:**
-* 📊 **Dashboard:** Streaks, progress rings, 7-day volume charts, and instant AI insights.
+* 📊 **Dashboard:** Streaks, progress rings, weekly volume charts and local coach suggestions.
 * 📈 **Progress Tracking:** Log weight, body fat, muscle mass, and 6 key body measurements with 1-year timeline charts.
 * 🏋️ **Workout Builder:** Create custom routines by muscle groups. Active session mode with precise rest timers and haptic feedback.
 * 🤖 **AI Coach:** The current offline coach uses keyword-based, templated replies and local profile/progress data; it does not run a trained language model.
@@ -54,6 +54,16 @@ Run the streak logic self-check with Node.js 22.6+ (Node 22 LTS recommended):
 npm run test:streak
 ```
 
+## Documentation
+
+- [Contributing](CONTRIBUTING.md) — branch selection and contribution workflow.
+- [Testing](docs/TESTING.md) — automated checks and manual regression cases.
+- [Troubleshooting](docs/TROUBLESHOOTING.md) — installation, connectivity and storage issues.
+- [Architecture](docs/ARCHITECTURE.md) — stores, state ownership and persistence.
+- [Data export](docs/DATA-EXPORT.md) — exported fields and privacy precautions.
+- [Known limitations](docs/KNOWN-LIMITATIONS.md) — prototype behavior and outstanding verification.
+- [Security](SECURITY.md) — private vulnerability reporting.
+
 ## Project structure
 
 ```text
@@ -72,3 +82,7 @@ npm run test:streak
   +-- hooks/             Shared hooks: useTheme, useHaptics, useAnimatedEntry
   +-- utils/             Utilities: encrypted-storage.ts
 ```
+
+## License
+
+See the [MIT license](LICENSE).
