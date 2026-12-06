@@ -24,6 +24,14 @@ const todayVolumeIndex = () => {
   return day === 0 ? 6 : day - 1;
 };
 
+function uniqueRoutineId(routines: Routine[]): string {
+  const base = 'r' + Date.now();
+  let id = base;
+  let suffix = 1;
+  while (routines.some((routine) => routine.id === id)) id = base + '-' + suffix++;
+  return id;
+}
+
 const groupColor = (g: MuscleGroup) =>
   MUSCLE_GROUPS.find((m) => m.group === g)?.color ?? '#534AB7';
 
@@ -91,7 +99,7 @@ export const useWorkoutStore = create<WorkoutState>()(
         set((s) => ({
           routines: [
             ...s.routines,
-            { id: 'r' + Date.now(), name: name.trim(), primaryGroup, exerciseIds, color: groupColor(primaryGroup) },
+            { id: uniqueRoutineId(s.routines), name: name.trim(), primaryGroup, exerciseIds: [...exerciseIds], color: groupColor(primaryGroup) },
           ],
         })),
       deleteRoutine: (id) =>
@@ -105,7 +113,7 @@ export const useWorkoutStore = create<WorkoutState>()(
           const r = s.routines.find((x) => x.id === id);
           if (!r) return {};
           return {
-            routines: [...s.routines, { ...r, id: 'r' + Date.now(), name: r.name + ' (copia)' }],
+            routines: [...s.routines, { ...r, id: uniqueRoutineId(s.routines), name: r.name + ' (copia)', exerciseIds: [...r.exerciseIds] }],
           };
         }),
       reset: () =>
