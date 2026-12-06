@@ -17,7 +17,7 @@
 * 📈 **Progress Tracking:** Log weight, body fat, muscle mass, and 6 key body measurements with 1-year timeline charts.
 * 🏋️ **Workout Builder:** Create custom routines by muscle groups. Active session mode with precise rest timers and haptic feedback.
 * 🤖 **AI Coach:** The current offline coach uses keyword-based, templated replies and local profile/progress data; it does not run a trained language model.
-* 🔒 **Security & Freedom:** Data shielded by AES-256 encryption via iOS Keychain/Android Keystore. Full ownership with JSON export.
+* 🔒 **Security & Freedom:** Native storage encrypts persisted values with AES and keeps the key in Expo SecureStore (iOS Keychain / Android Keystore). Web persistence is not verified. JSON exports contain readable personal data: share them only with trusted recipients.
 
 ---
 ⚠️ **WARNING:** The app is in v1.0.0 (some features are in beta). If you find any bugs, please write an email to: francyx613@gmail.com
@@ -31,7 +31,7 @@
 
 ### Installation
 
-The application source currently lives on `master`, not `main`.
+The application source currently lives on [`master`](https://github.com/fraa33/eclipsium/tree/master), not `main`.
 
 ```sh
 git clone --branch master https://github.com/fraa33/eclipsium.git
