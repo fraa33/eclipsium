@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/b8a90d9d-1d2d-4ff4-9caa-d597dac354d9" width="300">
+  <img src="https://github.com/user-attachments/assets/b8a90d9d-1d2d-4ff4-9caa-d597dac354d9" alt="Eclipsium logo" width="300">
 </p>
 
 <h1 align="center">eclipsium</h1>
@@ -26,7 +26,7 @@
 
 ### Requirements
 
-- Node.js 18 or higher and npm 9+
+- A current Node.js 22 LTS release with npm (the streak self-check requires Node.js 22.6 or newer).
 - Expo Go on a physical phone, or an iOS Simulator / Android Emulator
 
 ### Installation
@@ -36,26 +36,27 @@ The application source currently lives on [`master`](https://github.com/fraa33/e
 ```sh
 git clone --branch master https://github.com/fraa33/eclipsium.git
 cd eclipsium
-npm install
-npx expo start
+npm ci
+npm start
 ```
 
-After Expo starts, scan the QR code on a physical device, press `i` for the iOS Simulator (macOS with Xcode), `a` for Android Emulator, or `w` for the browser.
+After Expo starts, scan the QR code on a physical device, press `i` for the iOS Simulator (macOS with Xcode), `a` for Android Emulator, or `w` for the browser. The browser build is useful for UI checks, but native encrypted storage should be verified on a device.
 
 ### Useful commands
 
 ```sh
-npx tsc --noEmit
+npm run typecheck
 ```
 
 Run the streak logic self-check with Node.js 22.6+ (Node 22 LTS recommended):
 
 ```sh
-node --experimental-strip-types src/store/streak.test.ts
+npm run test:streak
 ```
 
-PROJECT STRUCTURE
------------------
+## Project structure
+
+```text
   src/
   +-- app/
   |   +-- (tabs)/        Main screens: Dashboard, Progress, Workout, Profile
@@ -70,5 +71,4 @@ PROJECT STRUCTURE
   +-- constants/         Design system (theme.ts), animations, exercise database
   +-- hooks/             Shared hooks: useTheme, useHaptics, useAnimatedEntry
   +-- utils/             Utilities: encrypted-storage.ts
-
-
+```
