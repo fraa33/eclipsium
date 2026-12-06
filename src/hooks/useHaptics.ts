@@ -2,7 +2,7 @@ import * as Haptics from 'expo-haptics';
 
 const safe = (fn: () => Promise<unknown>) => () => {
   try {
-    fn();
+    void fn().catch(() => {});
   } catch {
   }
 };
