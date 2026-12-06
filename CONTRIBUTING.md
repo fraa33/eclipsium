@@ -18,6 +18,17 @@ npm ci
 
 For documentation-only changes, branch from `main` instead. Do not copy application files to the documentation branch merely to make a pull request.
 
+## Checking documentation
+
+From a checkout of `main`, use Python 3.10 or newer (no third-party dependencies):
+
+```sh
+python scripts/check_docs.py
+python -m unittest discover -s tests -v
+```
+
+On Windows, replace `python` with `py -3` if needed. The checker validates simple relative Markdown file links, not remote URLs or heading anchors. Review external links and rendered formatting separately.
+
 ## Before opening a pull request
 
 - Keep the patch focused; describe the user-facing problem and how the change addresses it.
