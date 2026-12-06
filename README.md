@@ -16,7 +16,7 @@
 * 📊 **Dashboard:** Streaks, progress rings, 7-day volume charts, and instant AI insights.
 * 📈 **Progress Tracking:** Log weight, body fat, muscle mass, and 6 key body measurements with 1-year timeline charts.
 * 🏋️ **Workout Builder:** Create custom routines by muscle groups. Active session mode with precise rest timers and haptic feedback.
-* 🤖 **AI Coach:** Chat 100% offline with an AI trained to answer questions about workouts, progress, nutrition, and recovery.
+* 🤖 **AI Coach:** The current offline coach uses keyword-based, templated replies and local profile/progress data; it does not run a trained language model.
 * 🔒 **Security & Freedom:** Data shielded by AES-256 encryption via iOS Keychain/Android Keystore. Full ownership with JSON export.
 
 ---
