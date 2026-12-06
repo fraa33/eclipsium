@@ -59,23 +59,32 @@ const initialMessages: ChatMessage[] = [
   },
 ];
 
-export const useAIStore = create<AIState>((set, get) => ({
+const pendingReplies = new Set<ReturnType<typeof setTimeout>>();
+let messageSequence = 0;
+
+export const useAIStore = create<AIState>((set) => ({
   messages: initialMessages,
   loading: false,
-  reset: () => set({ messages: initialMessages, loading: false }),
+  reset: () => {
+    for (const timer of pendingReplies) clearTimeout(timer);
+    pendingReplies.clear();
+    set({ messages: initialMessages, loading: false });
+  },
   send: (text) => {
     const trimmed = text.trim();
     if (!trimmed) return;
     set((s) => ({
-      messages: [...s.messages, { id: 'u' + Date.now(), role: 'user', text: trimmed }],
+      messages: [...s.messages, { id: 'u' + ++messageSequence, role: 'user', text: trimmed }],
       loading: true,
     }));
     const delay = 800 + Math.random() * 700;
-    setTimeout(() => {
+    const timer = setTimeout(() => {
+      pendingReplies.delete(timer);
       set((s) => ({
-        messages: [...s.messages, { id: 'a' + Date.now(), role: 'ai', text: mockReply(trimmed) }],
-        loading: false,
+        messages: [...s.messages, { id: 'a' + ++messageSequence, role: 'ai', text: mockReply(trimmed) }],
+        loading: pendingReplies.size > 0,
       }));
     }, delay);
+    pendingReplies.add(timer);
   },
 }));
