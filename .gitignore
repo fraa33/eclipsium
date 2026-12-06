@@ -141,3 +141,8 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
+
+# Documentation validation (Python)
+__pycache__/
+*.py[cod]
+.venv/
