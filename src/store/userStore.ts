@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import type { ThemeMode } from '@/constants/theme';
-import { nextStreak } from '@/store/streak';
+import { nextStreak, localDateKey, shiftLocalDate } from '@/store/streak';
 import { encryptedAsyncStorage } from '@/utils/encrypted-storage';
 
 export type Gender = 'uomo' | 'donna' | 'altro';
@@ -56,13 +56,6 @@ const initialProfile: UserProfile = {
   themeMode: 'dark',
 };
 
-const todayISO = () => new Date().toISOString().slice(0, 10);
-const yesterdayISO = () => {
-  const d = new Date();
-  d.setDate(d.getDate() - 1);
-  return d.toISOString().slice(0, 10);
-};
-
 export const useUserStore = create<UserState>()(
   persist(
     (set, get) => ({
@@ -77,14 +70,16 @@ export const useUserStore = create<UserState>()(
       },
       recordWorkout: () => {
         const { streak, lastWorkoutDate, totalWorkouts } = get();
-        if (lastWorkoutDate === todayISO()) {
+        const now = new Date();
+        const today = localDateKey(now);
+        if (lastWorkoutDate === today) {
           set({ totalWorkouts: totalWorkouts + 1 });
           return;
         }
         set({
           totalWorkouts: totalWorkouts + 1,
-          streak: nextStreak(streak, lastWorkoutDate, todayISO(), yesterdayISO()),
-          lastWorkoutDate: todayISO(),
+          streak: nextStreak(streak, lastWorkoutDate, today, shiftLocalDate(now, -1)),
+          lastWorkoutDate: today,
         });
       },
       setThemeMode: (themeMode) => set({ themeMode }),
