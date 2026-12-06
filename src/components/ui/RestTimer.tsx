@@ -10,22 +10,24 @@ export function RestTimer({ initial = 90, onClose }: { initial?: number; onClose
   const [total, setTotal] = useState(initial);
   const [remaining, setRemaining] = useState(initial);
   const warned = useRef(false);
+  const completed = useRef(false);
+  const deadline = useRef(Date.now() + initial * 1000);
+  const haptics = useRef(h);
+  haptics.current = h;
 
   useEffect(() => {
-    const id = setInterval(() => {
-      setRemaining((r) => {
-        if (r <= 1) {
-          clearInterval(id);
-          h.success();
-          return 0;
-        }
-        if (r - 1 === 5 && !warned.current) {
-          warned.current = true;
-          h.warning();
-        }
-        return r - 1;
-      });
-    }, 1000);
+    const tick = () => {
+      const next = Math.max(0, Math.ceil((deadline.current - Date.now()) / 1000));
+      setRemaining(next);
+      if (next === 0 && !completed.current) {
+        completed.current = true;
+        haptics.current.success();
+      } else if (next > 0 && next <= 5 && !warned.current) {
+        warned.current = true;
+        haptics.current.warning();
+      }
+    };
+    const id = setInterval(tick, 250);
     return () => clearInterval(id);
   }, []);
 
@@ -39,8 +41,11 @@ export function RestTimer({ initial = 90, onClose }: { initial?: number; onClose
   const add = (s: number) => {
     h.light();
     warned.current = false;
+    completed.current = false;
+    const now = Date.now();
+    deadline.current = Math.max(now, deadline.current) + s * 1000;
     setTotal((t) => t + s);
-    setRemaining((r) => r + s);
+    setRemaining(Math.ceil((deadline.current - now) / 1000));
   };
 
   const mm = Math.floor(remaining / 60);
